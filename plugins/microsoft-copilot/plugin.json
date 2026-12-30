@@ -1,7 +1,7 @@
 {
   "name": "spryxa",
   "displayName": "Spryxa",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "schemaVersion": "1.0",
   "description": "Connect Microsoft 365 Copilot, Copilot Studio, and GitHub Copilot to Spryxa's Streamable HTTP MCP server for autonomous marketing workflows, audits, strategy, content, ads, SEO, and approvals.",
   "author": {

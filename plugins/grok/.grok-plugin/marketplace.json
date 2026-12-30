@@ -11,7 +11,7 @@
         "type": "local",
         "path": "./"
       },
-      "version": "0.4.1",
+      "version": "0.4.2",
       "author": "AgileCrew, Inc.",
       "description": "Connect Grok Bot and Grok Build to Spryxa's Streamable HTTP MCP server and marketing operator skills.",
       "tags": [
