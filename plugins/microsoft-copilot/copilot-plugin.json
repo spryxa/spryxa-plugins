@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+  "schema_version": "2.4",
+  "name_for_human": "Spryxa",
+  "description_for_human": "Connect Microsoft Copilot to Spryxa's autonomous marketing platform for website audits, strategy, content, social, ads, outreach, SEO, KPIs, and inbox approvals.",
+  "contact_email": "support@spryxa.ai",
+  "namespace": "spryxa",
+  "capabilities": {
+    "type": "RemoteMCPServer",
+    "endpoint": {
+      "url": "https://app.spryxa.ai/mcp",
+      "protocol": "mcp",
+      "useStreamableHttp": true
+    }
+  },
+  "auth": {
+    "type": "OAuthAuthorizationCodeFlow",
+    "authorization_url": "https://app.spryxa.ai/api/mcp/oauth/authorize",
+    "token_url": "https://app.spryxa.ai/api/mcp/oauth/token"
+  }
+}

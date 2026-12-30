@@ -1,0 +1,20 @@
+{
+  "name": "spryxa",
+  "displayName": "Spryxa",
+  "version": "0.4.1",
+  "description": "Connect Meta Muse and Muse Code to Spryxa's Streamable HTTP MCP server for autonomous marketing workflows, audits, strategy, content, ads, SEO, and approvals.",
+  "author": {
+    "name": "AgileCrew, Inc.",
+    "url": "https://spryxa.ai"
+  },
+  "homepage": "https://spryxa.ai",
+  "repository": "https://github.com/spryxa/spryxa-plugins",
+  "skills": "./skills",
+  "mcpServers": {
+    "spryxa": {
+      "transport": "streamable_http",
+      "url": "https://app.spryxa.ai/mcp",
+      "mode": "optional"
+    }
+  }
+}
