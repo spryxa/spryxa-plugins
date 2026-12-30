@@ -1,7 +1,7 @@
 {
   "name": "spryxa",
   "displayName": "Spryxa",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "description": "Connect Gemini Agents in Google Antigravity to Spryxa for outcome-driven marketing missions, website conversion audits, social content queues, SEO and AI visibility research, and governed autonomous workflows.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
@@ -14,5 +14,5 @@
     "url": "https://spryxa.ai"
   },
   "homepage": "https://spryxa.ai",
-  "repository": "https://github.com/ashedge/spryxa-plugins"
+  "repository": "https://github.com/spryxa/spryxa-plugins"
 }

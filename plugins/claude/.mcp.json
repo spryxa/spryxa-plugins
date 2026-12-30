@@ -2,7 +2,7 @@
   "mcpServers": {
     "spryxa": {
       "type": "http",
-      "url": "https://app.spryxa.ai/mcp?profile=full"
+      "url": "https://app.spryxa.ai/mcp"
     }
   }
 }

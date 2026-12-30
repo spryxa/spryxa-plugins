@@ -21,8 +21,8 @@ for `search` and `fetch`.
 3. If no project is selected, use `spryxa_list_projects`. Ask which project
    to use before calling `spryxa_update_session_project`. This selection
    persists. Stop if the project is ambiguous or the request is read-only.
-4. Avoid trial calls. When listed, `spryxa_get_project_capabilities` shows what
-   this project can do and `spryxa_get_project_next_actions` plans the next steps.
+4. Avoid trial calls. When listed, `spryxa_get_project (view: capabilities)` shows what
+   this project can do and `spryxa_get_project (view: next_actions)` plans the next steps.
 
 A suggested `next_step` never grants approval. If the user already asked for
 something specific, do that. Confirm the website and the credit cost with them
@@ -50,16 +50,16 @@ not through a guessed name:
 | Work with goals/missions | `spryxa_list_missions`, `spryxa_get_mission`, `spryxa_create_mission` |
 | Run a whole multi-step outcome in one call | `spryxa_list_workflows` (catalog, inputs schema) → `spryxa_start_workflow` → `spryxa_get_workflow_run` (`workflow_run_id` + `kind`): outcome plans (website_conversion, more_leads, organic_growth, consistent_content, ads_performance, reporting_visibility), strategy_documents, grow_audience, agent_loop_run, competitor_research, operating_agent_start |
 | Make agents do marketing work | `spryxa_start_workflow` for a catalog outcome; else `spryxa_start_agent_team_run` (after mission approval — see the driving-spryxa-outcomes skill) |
-| Content | `spryxa_start_content_generation`, `spryxa_list_content_review_queue`, `spryxa_schedule_content_items`, `spryxa_publish_content_item` |
+| Content | `spryxa_start_content_generation`, `spryxa_list_content_items (queue_only: true)`, `spryxa_update_content_calendar (action: schedule)`, `spryxa_publish_content_item` |
 | Know what to fix on the site | `spryxa_list_site_fix_recipes` (ranked; `agent_brief` is a ready task when you have the site's repo open) |
 | Website changes | `spryxa_start_site_change` → human review → `spryxa_promote_site_change` |
-| Check running work | `spryxa_list_workflow_runs`, `spryxa_get_workflow_run`, `spryxa_get_mission_command_center` |
-| Measure outcomes | `spryxa_get_kpi_ledger`, `spryxa_get_site_analysis_comparison`, `spryxa_get_ads_performance`, `spryxa_get_social_analytics` |
-| What is set up / blocked | `spryxa_get_project_readiness`, `spryxa_get_billing_entitlements`, `spryxa_get_project_loop_state` |
+| Check running work | `spryxa_get_workflow_run`, `spryxa_get_workflow_run`, `spryxa_get_mission (view: command_center)` |
+| Measure outcomes | `spryxa_get_kpi_ledger`, `spryxa_get_site_analysis (view: compare)`, `spryxa_get_ads_performance`, `spryxa_get_social_analytics` |
+| What is set up / blocked | `spryxa_get_project (view: readiness)`, `spryxa_get_billing_credits (view: entitlements)`, `spryxa_get_project (view: loop_state)` |
 | What waits on people | `spryxa_list_inbox_items` → `spryxa_decide_inbox_item` (only on the user's explicit decision) |
-| Strategy | `spryxa_get_strategy` (whole document, read first); edit with `spryxa_update_strategy_goal`, `spryxa_update_strategy_channel_playbook`, `spryxa_update_strategy_competitors`; `spryxa_confirm_strategy` (a person only) |
-| Strategy inputs | `spryxa_get_strategy_icp_segments`, `spryxa_get_strategy_brand_profile`, `spryxa_list_project_facts`, `spryxa_list_strategy_competitors` (+ their `update_`/`run_` tools) |
-| Outreach, ads, calendar | `spryxa_list_outreach_campaigns`, `spryxa_run_outreach_sequence`, `spryxa_update_ads_campaign`, `spryxa_list_content_calendar` |
+| Strategy | `spryxa_get_strategy` (whole document, read first); edit with `spryxa_update_strategy (section: goal)`, `spryxa_update_strategy (section: channel_playbook)`, `spryxa_update_strategy (section: competitors)`; `spryxa_update_strategy (section: confirm)` (a person only) |
+| Strategy inputs | `spryxa_get_strategy (section: icp_segments)`, `spryxa_get_strategy (section: brand_profile)`, `spryxa_list_project_items (kind: facts)`, `spryxa_get_strategy (section: competitors)` (+ their `update_`/`run_` tools) |
+| Outreach, ads, calendar | `spryxa_list_outreach_campaigns`, `spryxa_start_outreach_pipeline_play (mode: sequence)`, `spryxa_update_ads_campaign`, `spryxa_list_content_calendar` |
 | Not sure which tool | `spryxa_search_tools` |
 | Running with an agent key / no human | read the running-spryxa-unattended skill first |
 
@@ -69,7 +69,7 @@ Almost every write tool costs credits and most are gated. The cheap-read first r
 
 - Before `spryxa_start_agent_team_run` → `spryxa_get_mission` (is it in
   EXECUTION? is the plan approved?).
-- Before `spryxa_publish_content_item` / `spryxa_schedule_content_items` →
+- Before `spryxa_publish_content_item` / `spryxa_update_content_calendar (action: schedule)` →
   `spryxa_get_content_item` (read what you are about to ship).
 - Before any spend → `spryxa_get_billing_credits` if the session hasn't
   checked it yet. A zero balance fails closed; don't retry into it.
@@ -105,8 +105,8 @@ before the first paid action. A write without a confirmation gate is never a pre
 - Check `structuredContent.error` for `code` and `retryable`. Retry at most once
   when retryable and still authorized. Check uncertain outcomes first and reuse
   the same idempotency key on a retryable write.
-- Multi-item work: prefer the batch-shaped tools (`spryxa_schedule_content_items`,
-  `spryxa_create_kpi_definitions`) over per-item loops.
+- Multi-item work: prefer the batch-shaped tools (`spryxa_update_content_calendar (action: schedule)`,
+  `spryxa_update_kpi_primary (action: seed_definitions)`) over per-item loops.
 - "Tool not found" for a name that should exist: some clients require the
   server-qualified form (e.g. `Spryxa:spryxa_get_session` or an `mcp__…__` prefix,
   depending on the client) — qualify the same name, don't switch tools.

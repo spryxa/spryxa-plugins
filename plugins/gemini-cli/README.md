@@ -16,7 +16,7 @@ Connect **Gemini CLI** to [Spryxa](https://spryxa.ai) via Spryxa's Streamable HT
 ## Installation
 
 ```bash
-gemini extensions install https://github.com/ashedge/spryxa-plugins
+gemini extensions install https://github.com/spryxa/spryxa-plugins
 ```
 
 Or link locally during development:

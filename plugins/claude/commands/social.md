@@ -7,7 +7,7 @@ disable-model-invocation: true
 Follow the `managing-spryxa-social` skill. Use the post or platform the user supplied.
 
 1. Make sure a project is active, then read
-   `spryxa_list_content_review_queue` and `spryxa_list_platform_connections`.
+   `spryxa_list_content_items (queue_only: true)` and `spryxa_list_platform_connections`.
 2. With no request, report failed posts first, then posts waiting for approval,
    then what is scheduled. Recommend one next step.
 3. To draft something new, check that the queue doesn't already cover it. State

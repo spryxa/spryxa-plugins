@@ -13,12 +13,15 @@ anything new**, and **never turn missing data into a number**.
 
 These never call the provider and cost nothing:
 
-- `spryxa_list_seo_saved_keywords` — what the team already decided to target.
-- `spryxa_list_seo_rank_trackers` / `spryxa_get_seo_rank_tracker` — recorded positions.
-- `spryxa_run_seo_page_speed_test` with `history: true` — past measurements.
-- `spryxa_get_seo_data_usage` — what this project has spent so far.
+- `spryxa_list_seo_keyword_ideas (mode: saved)` — what the team already decided to target.
+- `spryxa_list_seo_rank_trackers` / `spryxa_list_seo_rank_trackers` — recorded positions.
+- `spryxa_get_seo_domain_overview (report: page_speed)` with `history: true` — past measurements.
+- `spryxa_list_seo_rank_trackers (kind: data_usage)` — what this project has spent so far.
 
-Reach for a paid call only when the answer genuinely is not there yet.
+Before a fresh lookup, tell the user which query, URL or domain goes to
+the external provider. Check that the user authorized this scope and spend.
+A read can incur provider costs even when its Spryxa credit cost is zero.
+Do not include credentials or private customer data in queries.
 
 ## Choosing a keyword
 
@@ -34,7 +37,7 @@ Filter with `min_search_volume` and `max_difficulty` in the same call rather
 than fetching everything and eyeballing it. Keep the winners with
 `spryxa_update_seo_keyword_list` — an unsaved expansion has to be paid for again.
 
-To check keywords you already have, use `spryxa_get_seo_keyword_metrics`, not a
+To check keywords you already have, use `spryxa_list_seo_keyword_ideas (mode: metrics)`, not a
 fresh expansion.
 
 ## Tracking rank
@@ -44,7 +47,7 @@ you stop looking at it: every keyword is one billed request on every run. Before
 creating one, say the arithmetic out loud — 50 keywords daily is ~1,500 requests
 a month. Prefer weekly unless the client is mid-launch.
 
-Read results with `spryxa_get_seo_rank_tracker`. Three fields carry the meaning:
+Read results with `spryxa_list_seo_rank_trackers`. Three fields carry the meaning:
 
 - `current` is `null` when the keyword is outside the crawled depth. That is
   **"not in the top N"**, not position 101. Say it that way.
@@ -58,13 +61,13 @@ Read results with `spryxa_get_seo_rank_tracker`. Three fields carry the meaning:
 
 Traffic moved, and the client wants to know why. In order:
 
-1. `spryxa_get_seo_rank_tracker` — did positions actually move, or is this
+1. `spryxa_list_seo_rank_trackers` — did positions actually move, or is this
    seasonality on flat rankings?
-2. `spryxa_get_seo_serp` on the affected keyword — an AI overview or featured
+2. `spryxa_get_seo_domain_overview (report: serp)` on the affected keyword — an AI overview or featured
    snippet appearing above you changes clicks without changing position.
-3. `spryxa_run_seo_page_speed_test` on the landing page — a regression here loses
+3. `spryxa_get_seo_domain_overview (report: page_speed)` on the landing page — a regression here loses
    conversions on unchanged traffic.
-4. `spryxa_get_seo_backlink_profile` with `view: "history"` — a flat backlink total
+4. `spryxa_get_seo_domain_overview (report: backlinks)` with `view: "history"` — a flat backlink total
    can hide heavy churn; net velocity is where a lost-links story shows up.
 
 ## Sizing a competitor
@@ -72,13 +75,13 @@ Traffic moved, and the client wants to know why. In order:
 `spryxa_get_seo_domain_overview` works on any public domain — point it at the
 competitor, not the client. `overview` for size, `keywords` for what they win,
 `pages` for which of their pages to beat, `competitors` for who else is in the
-race. Then `spryxa_get_seo_backlink_profile` on their best page to see whether the
+race. Then `spryxa_get_seo_domain_overview (report: backlinks)` on their best page to see whether the
 ranking is earned by links or by content you can outdo.
 
 ## AI visibility
 
-`spryxa_get_seo_ai_visibility` measures mentions across many questions;
-`spryxa_run_seo_ai_engine_query` runs one real buying question and shows whether the
+`spryxa_get_seo_domain_overview (report: ai_visibility)` measures mentions across many questions;
+`spryxa_get_seo_domain_overview (report: ai_engine_query)` runs one real buying question and shows whether the
 client's domain is among the cited sources. The second one is what a client
 believes, so lead with it and use the first for trend.
 

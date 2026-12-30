@@ -5,8 +5,7 @@
     {
       "name": "spryxa",
       "source": {
-        "path": "./plugins/codex",
-        "source": "local"
+        "path": "./plugins/codex"
       },
       "policy": {
         "installation": "AVAILABLE"

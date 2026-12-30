@@ -24,11 +24,11 @@ for the mission's current state — when in doubt, read the mission and follow
 When the user doesn't know what to work on, read `spryxa_get_strategy (sections ['gtm'])`.
 Its 90-day plan names the go-to-market constraint to fix first, and each
 priority carries a ready mission `goal`. With no strategy yet, read
-`spryxa_get_strategy_gtm_framework` and score the pillars with the user through
+`spryxa_get_strategy (section: gtm_framework)` and score the pillars with the user through
 `spryxa_run_strategy_gtm_assessment`. Leave a pillar's score null rather than guess.
 
 ### 1. Goal → mission
-`spryxa_create_mission` with the user's goal. Then `spryxa_update_mission_brief`
+`spryxa_create_mission` with the user's goal. Then `spryxa_update_mission (action: update_brief)`
 to fill: audience, offer, current assets, **success_metric with a numeric
 baseline and target** ("12/month → 16/month", not "more signups"), and
 timeframe_days. A vague metric produces an unmeasurable mission — push the
@@ -62,13 +62,13 @@ by the backend guard anyway.
 - nothing: scheduled team-mission runs pick up the mission on their cadence.
 
 ### 5. Monitor
-- `spryxa_get_mission_command_center` — one call returns mission phase, loop state,
+- `spryxa_get_mission (view: command_center)` — one call returns mission phase, loop state,
   live work, and what needs attention. Prefer it over stitching together
   multiple reads.
-- `spryxa_get_mission_command_center` with `view: "decisions"` — the human-gate queue. When a decision is
+- `spryxa_get_mission (view: command_center)` with `view: "decisions"` — the human-gate queue. When a decision is
   pending, execution is WAITING on it; surface it immediately rather than
   polling runs.
-- `spryxa_list_workflow_runs` / `spryxa_get_workflow_run` — per-run
+- `spryxa_get_workflow_run` / `spryxa_get_workflow_run` — per-run
   detail when the command center flags a failure.
 - `spryxa_get_kpi_ledger` — progress against the mission's numeric target.
 
@@ -86,7 +86,7 @@ kept), and the new plan goes back through step 3's review-and-approve gate.
   decide), don't re-dispatch.
 - Don't fabricate progress. If `spryxa_get_workflow_run` says running,
   report running. Outcome claims come only from `spryxa_get_kpi_ledger` /
-  `spryxa_get_site_analysis_comparison` numbers.
+  `spryxa_get_site_analysis (view: compare)` numbers.
 - Site changes and campaigns launched outside a mission still follow their
   own gates (`spryxa_start_site_change` → human → `spryxa_promote_site_change`);
   a mission does not waive them.

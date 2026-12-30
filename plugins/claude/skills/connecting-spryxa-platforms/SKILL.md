@@ -27,7 +27,7 @@ Google, Meta, LinkedIn and Reddit ad accounts.
    `authorization_url`, `connection_request_id` and a fallback
    `connection_page_url`.
 2. Give the user the URL and tell them to approve in their browser.
-3. After they say they've approved: `spryxa_get_platform_connection_status`
+3. After they say they've approved: `spryxa_list_platform_connections`
    with that `connection_request_id`. Check once per turn — OAuth takes as long as the human
    takes.
 4. Confirm back the connected `account_name` so the user knows which account
